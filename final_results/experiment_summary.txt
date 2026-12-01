@@ -1,0 +1,71 @@
+SMART TRAFFIC CONTROL PROJECT
+EXPERIMENT SUMMARY
+
+1. Objective
+To develop and evaluate an adaptive traffic signal controller
+that adjusts green signal duration according to traffic congestion
+and improves traffic performance compared with the baseline
+fixed-time controller.
+
+2. Simulation Environment
+- Simulator: SUMO
+- Control interface: Python and TraCI
+- Controlled intersection: B1
+- Simulation duration: 600 seconds
+- Traffic scenarios: Low, Medium, High
+- Random seeds: 5 per scenario
+- Total evaluation runs: 60 (4 controllers x 3 scenarios x 5 seeds)
+
+3. Controllers Evaluated
+- Baseline: Fixed-time traffic signal controller
+- V5-Low: Independent queue-based green allocation
+- V6: Fixed total green budget with queue-proportional allocation
+- V7: Congestion-adaptive total green budget
+
+4. V7 Controller Logic
+V7 dynamically selects the total green-time budget according
+to the observed combined queue length.
+
+- Low congestion: 40 seconds total green
+- Moderate congestion: 60 seconds total green
+- High congestion: 80 seconds total green
+
+Green time is allocated between the two traffic groups based
+on their queue lengths, subject to minimum and maximum green
+time constraints.
+
+Yellow time: 3 seconds per transition.
+
+5. Evaluation Metrics
+- Total waiting time
+- Completed vehicle waiting time
+- Average waiting time
+- Average travel time
+- Completed vehicles
+
+6. Main Findings
+V7 reduced average waiting time compared with the Baseline
+controller in all three traffic scenarios.
+
+Average waiting-time reduction:
+- Low traffic: 5.33%
+- Medium traffic: 9.87%
+- High traffic: 6.96%
+
+Average travel time was also lower in all three scenarios.
+
+V7 showed its strongest improvement under medium traffic
+conditions.
+
+Under high traffic, V7 reduced waiting and travel time but
+completed fewer vehicles than the Baseline, indicating a
+throughput trade-off.
+
+7. Conclusion
+The V7 congestion-adaptive controller is a promising approach
+for adaptive traffic signal control. The preliminary results
+indicate improvements in waiting time and travel time across
+different demand scenarios.
+
+The results are based on five random seeds per scenario and
+require further evaluation for statistical significance.

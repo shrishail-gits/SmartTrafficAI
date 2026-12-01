@@ -1,0 +1,16 @@
+Scenario,Metric,Baseline,V7,Change_Percent
+Low,Avg_Wait,44.83,42.44,5.33
+Low,Total_Wait_All,47685.2,45327.2,4.94
+Low,Completed_Wait,41077.8,38839.2,5.45
+Low,Avg_Travel,135.81,135.15,0.49
+Low,Completed,916.4,915.2,-0.13
+Medium,Avg_Wait,49.44,44.56,9.87
+Medium,Total_Wait_All,105340.8,96280.8,8.6
+Medium,Completed_Wait,89798.0,81044.2,9.75
+Medium,Avg_Travel,144.43,142.7,1.2
+Medium,Completed,1816.2,1818.8,0.14
+High,Avg_Wait,70.27,65.38,6.96
+High,Total_Wait_All,222125.8,213210.8,4.01
+High,Completed_Wait,169976.6,155203.4,8.69
+High,Avg_Travel,176.06,174.14,1.09
+High,Completed,2419.0,2373.8,-1.87

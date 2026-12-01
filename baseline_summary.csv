@@ -1,0 +1,10 @@
+Metric,Value,Unit
+Simulation Duration,600,seconds
+Vehicles Observed,2400,vehicles
+Total Stopped Time,105301.0,seconds
+Average Stopped Time Per Vehicle,43.88,seconds
+Average Stopped Vehicles Network-wide,175.5,vehicles
+Maximum Stopped Vehicles Network-wide,281,vehicles
+Number of Intersections,9,intersections
+Number of Routes,12,routes
+Signal Control,Fixed-Time,control method

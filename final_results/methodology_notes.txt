@@ -1,0 +1,45 @@
+# Smart Traffic Control Using Congestion-Adaptive Signal Timing
+
+## 1. Simulation Environment
+The traffic control system was developed and tested using SUMO (Simulation of Urban Mobility), a microscopic traffic simulator. The experiments were conducted on a grid road network, focusing on intersection B1. The simulation duration was 600 seconds.
+
+## 2. Traffic Scenarios
+Three traffic demand scenarios were considered:
+
+- Low traffic: lower vehicle arrival rate.
+- Medium traffic: moderate vehicle arrival rate.
+- High traffic: higher vehicle arrival rate.
+
+These scenarios were used to analyze controller performance under different congestion conditions.
+
+## 3. Baseline Signal Controller
+The baseline controller uses a fixed-time traffic signal strategy. Each of the two opposing traffic groups receives 42 seconds of green time followed by 3 seconds of yellow time. The signal cycle is independent of the traffic queue lengths.
+
+## 4. Congestion-Adaptive V7 Controller
+The V7 controller dynamically adjusts the total green-time budget according to the measured queue lengths at the intersection.
+
+The total queue is used to classify traffic congestion into three levels:
+
+- Low congestion: total queue ≤ 15 vehicles, green budget = 40 seconds.
+- Moderate congestion: total queue ≤ 30 vehicles, green budget = 60 seconds.
+- High congestion: total queue > 30 vehicles, green budget = 80 seconds.
+
+## 5. Green-Time Allocation
+The selected green-time budget is distributed between traffic Groups A and B according to their observed queue sizes. A minimum green time of 10 seconds is maintained for each group, and the maximum green time allocated to a group is 50 seconds.
+
+Special handling is applied when one or both groups have zero queue, preventing division-by-zero errors and prioritizing the group with queued vehicles.
+
+A 3-second yellow interval is maintained during phase transitions.
+
+## 6. Experimental Evaluation
+The Baseline, V5-Low, V6, and V7 controllers were evaluated under low, medium, and high traffic demand. Five random seeds were used for each scenario to account for variation in vehicle arrivals.
+
+The evaluation considered:
+
+- Average waiting time
+- Total accumulated waiting time
+- Waiting time of completed vehicles
+- Average travel time
+- Number of completed vehicles
+
+The results were aggregated across the five runs for each traffic scenario and controller.
